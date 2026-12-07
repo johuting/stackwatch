@@ -1,0 +1,10 @@
+[
+  {
+    "name": "my-app",
+    "items": ["next.js 15", "supabase", "vercel", "stripe"]
+  },
+  {
+    "name": "my-worker",
+    "items": ["cloudflare workers", "hono", "typescript 5"]
+  }
+]

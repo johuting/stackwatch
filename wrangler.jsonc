@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stackwatch",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // One scan a day. Cron times are UTC; change the hour to taste.
+  "triggers": { "crons": ["0 8 * * *"] },
+
+  "vars": {
+    // Any Claude model id works; cheaper models are fine for this job.
+    "AI_MODEL": "claude-opus-5-5"
+  }
+
+  // Secrets (set with `wrangler secret put <NAME>`, never in this file):
+  //   ANTHROPIC_API_KEY   - console.anthropic.com
+  //   TELEGRAM_BOT_TOKEN  - from @BotFather
+  //   TELEGRAM_CHAT_ID    - your chat id (see README)
+}
